@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Análisis del Medio Externo Económico</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f9ff;
+            color: #075985;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 320px;
+            }
+        }
+        .kpi-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .flowchart-step {
+            border: 2px solid #0ea5e9;
+            background-color: #f0f9ff;
+        }
+        .flowchart-arrow {
+            color: #0ea5e9;
+            font-size: 2rem;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-sky-800 mb-2">Análisis del Medio Externo Económico</h1>
+            <p class="text-lg text-sky-700 max-w-3xl mx-auto">Una guía visual de los factores económicos que moldean el destino de una empresa y cómo la analítica de datos es clave para la estrategia.</p>
+        </header>
+
+        <main>
+            <section id="indicadores" class="mb-16">
+                <h2 class="text-3xl font-bold text-center text-sky-800 mb-8">Indicadores Macroeconómicos Clave</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <div class="kpi-card">
+                        <h3 class="font-bold text-xl mb-2 text-sky-900">1. Crecimiento Económico (PIB)</h3>
+                        <div class="chart-container h-64 md:h-72">
+                            <canvas id="pibChart"></canvas>
+                        </div>
+                        <p class="text-sm text-sky-700 mt-4">Mide el valor total de los bienes y servicios producidos en un país. Una economía en expansión (PIB ↑) abre oportunidades de mercado y aumenta la demanda, mientras que una recesión (PIB ↓) puede reducir las ventas y la inversión.</p>
+                    </div>
+
+                    <div class="kpi-card">
+                        <h3 class="font-bold text-xl mb-2 text-sky-900">2. Tasa de Inflación</h3>
+                        <div class="chart-container h-64 md:h-72">
+                            <canvas id="inflacionChart"></canvas>
+                        </div>
+                        <p class="text-sm text-sky-700 mt-4">Es el aumento general y sostenido de los precios de bienes y servicios. Una inflación alta eleva los costos operativos de la empresa y reduce el poder de compra de los consumidores, obligando a ajustar precios para mantener la rentabilidad.</p>
+                    </div>
+
+                    <div class="kpi-card">
+                        <h3 class="font-bold text-xl mb-2 text-sky-900">3. Tasas de Interés</h3>
+                         <div class="text-center my-8">
+                            <span class="text-6xl font-bold text-sky-600">4.75%</span>
+                            <span class="text-red-500 text-4xl align-middle">▼</span>
+                            <p class="text-lg text-sky-800 font-semibold">Tasa de Referencia</p>
+                        </div>
+                        <p class="text-sm text-sky-700 mt-4">Representa el costo de pedir dinero prestado, usualmente fijado por el banco central. Tasas bajas incentivan la inversión y el consumo al abaratar el crédito, mientras que tasas altas encarecen el financiamiento y pueden frenar la economía.</p>
+                    </div>
+
+                    <div class="kpi-card">
+                        <h3 class="font-bold text-xl mb-2 text-sky-900">4. Tasa de Cambio (COP/USD)</h3>
+                        <div class="chart-container h-64 md:h-72">
+                            <canvas id="cambioChart"></canvas>
+                        </div>
+                        <p class="text-sm text-sky-700 mt-4">Es el valor de la moneda local frente a una extranjera (ej. dólar). Una devaluación beneficia a los exportadores al recibir más por sus ventas, pero encarece la importación de materias primas y tecnología para los productores locales.</p>
+                    </div>
+
+                    <div class="kpi-card">
+                        <h3 class="font-bold text-xl mb-2 text-sky-900">5. Tasa de Desempleo</h3>
+                        <div class="chart-container h-64 md:h-72">
+                            <canvas id="desempleoChart"></canvas>
+                        </div>
+                        <p class="text-sm text-sky-700 mt-4">Mide el porcentaje de la población activa que no tiene empleo. Un desempleo alto puede indicar una menor demanda general en el mercado, pero a la vez representa una mayor oferta de talento disponible para contratar.</p>
+                    </div>
+
+                    <div class="kpi-card">
+                        <h3 class="font-bold text-xl mb-2 text-sky-900">6. Política Fiscal</h3>
+                        <div class="chart-container h-64 md:h-72">
+                            <canvas id="fiscalChart"></canvas>
+                        </div>
+                        <p class="text-sm text-sky-700 mt-4">Se refiere a las decisiones del gobierno sobre impuestos y gasto público. Un aumento de impuestos reduce la rentabilidad, mientras que el gasto en sectores específicos (ej. infraestructura) puede crear nuevas oportunidades de negocio.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="impacto" class="mb-12">
+                <h2 class="text-3xl font-bold text-center text-sky-800 mb-8">Del Análisis a la Acción Estratégica</h2>
+                <p class="text-center text-lg text-sky-700 max-w-3xl mx-auto mb-10">Comprender el entorno económico no es un ejercicio académico; es el fundamento de la toma de decisiones inteligentes. Este flujo muestra cómo el análisis se convierte en una ventaja competitiva.</p>
+
+                <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4">
+                    <div class="flowchart-step text-center p-4 rounded-lg shadow-md w-60">
+                        <div class="text-4xl mb-2">📊</div>
+                        <h4 class="font-bold text-sky-900">Análisis del Entorno Económico</h4>
+                    </div>
+                    <div class="flowchart-arrow transform md:-rotate-0 rotate-90">→</div>
+                    <div class="flowchart-step text-center p-4 rounded-lg shadow-md w-60">
+                        <div class="text-4xl mb-2">💡</div>
+                        <h4 class="font-bold text-sky-900">Identificar Oportunidades y Amenazas</h4>
+                    </div>
+                    <div class="flowchart-arrow transform md:-rotate-0 rotate-90">→</div>
+                    <div class="flowchart-step text-center p-4 rounded-lg shadow-md w-60">
+                         <div class="text-4xl mb-2">🗺️</div>
+                        <h4 class="font-bold text-sky-900">Fundamentar Plan Estratégico</h4>
+                    </div>
+                    <div class="flowchart-arrow transform md:-rotate-0 rotate-90">→</div>
+                    <div class="flowchart-step text-center p-4 rounded-lg shadow-md w-60 bg-sky-500 border-sky-600">
+                        <div class="text-4xl mb-2">🏆</div>
+                        <h4 class="font-bold text-white">Decisiones Óptimas y Ventaja Competitiva</h4>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center mt-16 pt-8 border-t border-sky-200">
+            <p class="text-sky-700">Infografía creada como herramienta de aprendizaje para la materia de Organización de Empresas.</p>
+            <p class="text-sm text-sky-600 mt-1">Diseño y desarrollo por un especialista en visualización de datos.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const tooltipTitleCallback = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            }
+                            return label;
+                        }
+                    }
+                }
+            }
+        };
+
+        const wrapLabel = (label) => {
+            const maxLen = 16;
+            if (label.length <= maxLen) return label;
+            const words = label.split(' ');
+            let lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + ' ' + word).length > maxLen) {
+                    lines.push(currentLine);
+                    currentLine = word;
+                } else {
+                    currentLine = currentLine ? currentLine + ' ' + word : word;
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        };
+
+        const brilliantBlues = {
+            primary: '#0ea5e9',
+            secondary: '#38bdf8',
+            tertiary: '#7dd3fc',
+            text: '#0c4a6e',
+            grid: '#e0f2fe'
+        };
+
+        new Chart(document.getElementById('pibChart'), {
+            type: 'line',
+            data: {
+                labels: ['Año 1', 'Año 2', 'Año 3', 'Año 4', 'Año 5'],
+                datasets: [{
+                    label: 'Crecimiento del PIB (%)',
+                    data: [1.5, 2.8, 3.5, 2.1, 4.0],
+                    borderColor: brilliantBlues.primary,
+                    backgroundColor: 'rgba(14, 165, 233, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { y: { beginAtZero: true, grid: { color: brilliantBlues.grid } }, x: { grid: { color: brilliantBlues.grid } } },
+                ...tooltipTitleCallback
+            }
+        });
+
+        new Chart(document.getElementById('inflacionChart'), {
+            type: 'bar',
+            data: {
+                labels: ['País A', 'País B (Local)', 'País C', 'País D'],
+                datasets: [{
+                    label: 'Tasa de Inflación Anual (%)',
+                    data: [2.5, 5.6, 8.2, 1.9],
+                    backgroundColor: [brilliantBlues.tertiary, brilliantBlues.primary, '#ef4444', brilliantBlues.secondary],
+                    borderColor: '#ffffff',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                scales: { x: { beginAtZero: true, grid: { color: brilliantBlues.grid } }, y: { grid: { color: brilliantBlues.grid } } },
+                ...tooltipTitleCallback
+            }
+        });
+
+        new Chart(document.getElementById('cambioChart'), {
+            type: 'line',
+            data: {
+                labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Tasa de Cambio (COP/USD)',
+                    data: [3950, 4010, 3980, 4150, 4200, 4120],
+                    borderColor: brilliantBlues.primary,
+                    backgroundColor: 'rgba(14, 165, 233, 0.2)',
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { y: { grid: { color: brilliantBlues.grid } }, x: { grid: { color: brilliantBlues.grid } } },
+                ...tooltipTitleCallback
+            }
+        });
+
+        new Chart(document.getElementById('desempleoChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Empleados', 'Desempleados'],
+                datasets: [{
+                    label: 'Fuerza Laboral',
+                    data: [89.8, 10.2],
+                    backgroundColor: [brilliantBlues.primary, brilliantBlues.tertiary],
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                ...tooltipTitleCallback
+            }
+        });
+
+        const fiscalLabels = ['Gasto en Infraestructura', 'Gasto Social y Salud', 'Educación', 'Otros Gastos'].map(wrapLabel);
+        new Chart(document.getElementById('fiscalChart'), {
+            type: 'bar',
+            data: {
+                labels: fiscalLabels,
+                datasets: [{
+                    label: 'Inversión Pública (Billones COP)',
+                    data: [80, 120, 95, 50],
+                    backgroundColor: [brilliantBlues.primary, brilliantBlues.secondary, brilliantBlues.tertiary, '#bae6fd'],
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { y: { beginAtZero: true, grid: { color: brilliantBlues.grid } }, x: { grid: { display: false } } },
+                ...tooltipTitleCallback
+            }
+        });
+    </script>
+</body>
+</html>
